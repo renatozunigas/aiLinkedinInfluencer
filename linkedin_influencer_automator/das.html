@@ -1,0 +1,20 @@
+function agregar_script_descargar_certificado() { // Registramos el script para WordPress, aunque no tenga una URL
+externa. wp_register_script( 'descargar-certificado-script', // Nombre del script '', // Deja la URL vacía porque
+añadiremos el código directamente como inline array(), // No requiere dependencias específicas null, // Versión del
+script (se puede dejar en null) true // Cargar el script en el footer ); // Añadimos el código JavaScript directamente
+$codigo_js = " document.addEventListener('DOMContentLoaded', function () { function obtenerCertificado() { var email =
+document.getElementById('email').value; if (!email) { alert('Por favor, ingrese un correo electrónico válido.'); return;
+} var scriptUrl =
+'https://script.google.com/macros/s/AKfycbwheHjYSHt-38wiXxfcnvEZ5MtchmemcW3euDcIvBX8h8d-Rp1jbz9BAwkymIoYhws/exec'; //
+Reemplaza con la URL del script de Google Apps Script var urlConParametro = scriptUrl + '?email=' +
+encodeURIComponent(email); console.log('hola') console.log(urlConParametro) console.log('hola2') fetch(urlConParametro)
+.then(response => response.text()) .then(data => { if (data.includes('Certificado no encontrado')) {
+document.getElementById('resultado').innerHTML = 'No se encontró ningún certificado para el correo ingresado.'; } else {
+document.getElementById('resultado').innerHTML = `<a href="${data}" target="_blank"
+  >Haga clic aquí para descargar su certificado</a
+>`; } }) .catch(error => { document.getElementById('resultado').innerHTML = 'Ocurrió un error. Por favor, inténtelo de
+nuevo más tarde.'; }); } // Asignar la función al botón al hacer clic var boton =
+document.getElementById('wpforms-submit-5161'); if (boton) { boton.addEventListener('click', obtenerCertificado); } });
+"; // Añadir el script en línea (inline) wp_add_inline_script('descargar-certificado-script', $codigo_js); // Encolar el
+script en WordPress para que se cargue wp_enqueue_script('descargar-certificado-script'); } // Hook para cargar el
+script cuando WordPress cargue scripts add_action('wp_enqueue_scripts', 'agregar_script_descargar_certificado');
